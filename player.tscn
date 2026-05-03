@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://cq2ja01kx8xip"]
+
+[ext_resource type="Texture2D" uid="uid://jaui2p8bh7ij" path="res://icon.svg" id="1_4flbx"]
+[ext_resource type="Script" uid="uid://b74h517oiv4jo" path="res://player.gd" id="1_sweqy"]
+[ext_resource type="Script" uid="uid://doo8la6b4uee0" path="res://fsm/finite_state_machine.gd" id="2_onrkg"]
+[ext_resource type="Script" uid="uid://b3qssjxowpf7a" path="res://fsm/idle.gd" id="3_i3pqv"]
+[ext_resource type="Script" uid="uid://dvpgt6x6wirou" path="res://fsm/jump.gd" id="4_hqtel"]
+
+[node name="Player" type="CharacterBody2D" unique_id=1262982365]
+script = ExtResource("1_sweqy")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=408978372]
+texture = ExtResource("1_4flbx")
+
+[node name="FiniteStateMachine" type="Node" parent="." unique_id=1764473119]
+script = ExtResource("2_onrkg")
+metadata/_custom_type_script = "uid://doo8la6b4uee0"
+
+[node name="Idle" type="Node" parent="FiniteStateMachine" unique_id=1293156906]
+script = ExtResource("3_i3pqv")
+
+[node name="Jump" type="Node" parent="FiniteStateMachine" unique_id=1779817236]
+script = ExtResource("4_hqtel")
